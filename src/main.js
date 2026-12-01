@@ -1,16 +1,16 @@
 import './style.css'
 
 const currencies = [
-  { code: 'JPY', names: { fr: 'Yen japonais', en: 'Japanese yen', ja: '日本円' }, flag: '🇯🇵' },
-  { code: 'EUR', names: { fr: 'Euro', en: 'Euro', ja: 'ユーロ' }, flag: '🇪🇺' },
-  { code: 'USD', names: { fr: 'Dollar américain', en: 'US dollar', ja: '米ドル' }, flag: '🇺🇸' },
-  { code: 'GBP', names: { fr: 'Livre sterling', en: 'British pound', ja: '英ポンド' }, flag: '🇬🇧' },
-  { code: 'CHF', names: { fr: 'Franc suisse', en: 'Swiss franc', ja: 'スイスフラン' }, flag: '🇨🇭' },
-  { code: 'CAD', names: { fr: 'Dollar canadien', en: 'Canadian dollar', ja: 'カナダドル' }, flag: '🇨🇦' },
-  { code: 'AUD', names: { fr: 'Dollar australien', en: 'Australian dollar', ja: '豪ドル' }, flag: '🇦🇺' },
-  { code: 'CNY', names: { fr: 'Yuan chinois', en: 'Chinese yuan', ja: '人民元' }, flag: '🇨🇳' },
-  { code: 'XOF', names: { fr: 'Franc CFA d’Afrique de l’Ouest', en: 'West African CFA franc', ja: '西アフリカCFAフラン' }, flag: '🌍' },
-  { code: 'XAF', names: { fr: 'Franc CFA d’Afrique centrale', en: 'Central African CFA franc', ja: '中部アフリカCFAフラン' }, flag: '🌍' },
+  { code: 'JPY', names: { fr: 'Yen japonais', en: 'Japanese yen', ja: '日本円', zh: '日元' }, flag: '🇯🇵' },
+  { code: 'EUR', names: { fr: 'Euro', en: 'Euro', ja: 'ユーロ', zh: '欧元' }, flag: '🇪🇺' },
+  { code: 'USD', names: { fr: 'Dollar américain', en: 'US dollar', ja: '米ドル', zh: '美元' }, flag: '🇺🇸' },
+  { code: 'GBP', names: { fr: 'Livre sterling', en: 'British pound', ja: '英ポンド', zh: '英镑' }, flag: '🇬🇧' },
+  { code: 'CHF', names: { fr: 'Franc suisse', en: 'Swiss franc', ja: 'スイスフラン', zh: '瑞士法郎' }, flag: '🇨🇭' },
+  { code: 'CAD', names: { fr: 'Dollar canadien', en: 'Canadian dollar', ja: 'カナダドル', zh: '加拿大元' }, flag: '🇨🇦' },
+  { code: 'AUD', names: { fr: 'Dollar australien', en: 'Australian dollar', ja: '豪ドル', zh: '澳大利亚元' }, flag: '🇦🇺' },
+  { code: 'CNY', names: { fr: 'Yuan chinois', en: 'Chinese yuan', ja: '人民元', zh: '人民币' }, flag: '🇨🇳' },
+  { code: 'XOF', names: { fr: 'Franc CFA d’Afrique de l’Ouest', en: 'West African CFA franc', ja: '西アフリカCFAフラン', zh: '西非法郎' }, flag: '🌍' },
+  { code: 'XAF', names: { fr: 'Franc CFA d’Afrique centrale', en: 'Central African CFA franc', ja: '中部アフリカCFAフラン', zh: '中非法郎' }, flag: '🌍' },
 ]
 
 const translations = {
@@ -67,6 +67,12 @@ const translations = {
     guideMoneyDescription: 'Comparer bureaux de change, retraits et frais avant de payer.',
     guideChargeSpotTitle: 'Louer une batterie ChargeSPOT',
     guideChargeSpotDescription: 'Trouver un point dans un konbini et comprendre comment emprunter puis rendre la batterie.',
+    guideEssentialsTitle: 'Essentiels à proximité',
+    guideEssentialsDescription: 'Trouver des consignes, distributeurs, pharmacies, konbini et toilettes proches.',
+    guideBasicsTitle: 'Premiers réflexes au Japon',
+    guideBasicsDescription: 'Trains, pourboires, déchets et numéros utiles en cas de problème.',
+    guidePhrasesTitle: 'Le japonais utile en voyage',
+    guidePhrasesDescription: 'Restaurant, konbini, directions et paiement : phrases, romaji et traductions.',
     guideDirectoryTitle: 'Annuaire des bonnes adresses',
     guideDirectoryDescription: 'Restaurants, shopping, services pratiques et lieux à visiter.',
     guideNav: 'Voir tous les guides',
@@ -133,6 +139,12 @@ const translations = {
     guideMoneyDescription: 'Compare exchange counters, cash withdrawals and fees.',
     guideChargeSpotTitle: 'Rent a ChargeSPOT battery',
     guideChargeSpotDescription: 'Find a convenience-store station and learn how to rent and return a battery.',
+    guideEssentialsTitle: 'Nearby essentials',
+    guideEssentialsDescription: 'Find lockers, ATMs, pharmacies, convenience stores and public toilets nearby.',
+    guideBasicsTitle: 'Japan travel basics',
+    guideBasicsDescription: 'Train manners, tipping, rubbish and useful emergency numbers.',
+    guidePhrasesTitle: 'Useful Japanese for travelers',
+    guidePhrasesDescription: 'Phrases, romaji and translations for restaurants, shops, directions and payments.',
     guideDirectoryTitle: 'Tokyo places directory',
     guideDirectoryDescription: 'Restaurants, shopping, practical services and places to visit.',
     guideNav: 'Browse all guides',
@@ -199,6 +211,12 @@ const translations = {
     guideMoneyDescription: '両替所、ATM、手数料を比べてから利用しましょう。',
     guideChargeSpotTitle: 'ChargeSPOTのバッテリーを借りる',
     guideChargeSpotDescription: 'コンビニなどの設置場所と、借り方・返し方を確認できます。',
+    guideEssentialsTitle: '近くの便利な場所',
+    guideEssentialsDescription: 'コインロッカー、ATM、薬局、コンビニ、公衆トイレを探せます。',
+    guideBasicsTitle: '日本旅行の基本マナー',
+    guideBasicsDescription: '電車のマナー、チップ、ごみの分別、緊急時の電話番号。',
+    guidePhrasesTitle: '旅行で使える日本語',
+    guidePhrasesDescription: 'レストラン、コンビニ、道案内、支払いに使えるフレーズとローマ字訳。',
     guideDirectoryTitle: '東京のおすすめスポット',
     guideDirectoryDescription: 'レストラン、ショッピング、便利なサービス、観光スポット。',
     guideNav: 'すべてのガイドを見る',
@@ -212,9 +230,82 @@ const translations = {
     alertNotificationTitle: 'CFAフランに対して円高になりました',
     alertNotificationBody: '新しい参考レート：{rates}',
   },
+  zh: {
+    pageTitle: 'Yenly — 日元换算器',
+    description: '使用每日更新的汇率，将日元换算成欧元及其他货币。',
+    brand: 'Yenly 首页',
+    headerNote: '轻松换汇，简单出行',
+    convert: '开始换算',
+    heroEyebrow: '您的旅行好帮手',
+    heroTitle: '让日本之旅<br /><span>轻松换算。</span>',
+    heroDescription: '汇率清晰，换算即时。轻松准备下一次日本之旅。',
+    heroTrust: '汇率每日更新',
+    artLocation: '日本 · 北纬35°41′',
+    artStamp: '旅行',
+    converterEyebrow: '货币换算器',
+    converterTitle: '日元值多少钱？',
+    sending: '您支付',
+    receiving: '预计可兑换',
+    amountAccessible: '要换算的金额',
+    receivedAmountAccessible: '兑换后的金额',
+    fromCurrency: '原货币',
+    toCurrency: '目标货币',
+    swap: '交换货币',
+    loading: '正在获取汇率…',
+    unavailable: '汇率暂不可用',
+    refreshed: '汇率已更新',
+    cachedRates: '已保存的汇率',
+    cachedError: '网络不可用，正在使用上次保存的汇率。（{detail}）',
+    amountInvalid: '请输入有效金额以查看换算结果。',
+    rateLoading: '正在加载汇率…',
+    rateUnavailable: '服务恢复后将显示汇率。',
+    error: '无法获取汇率。请检查网络连接后重试。（{detail}）',
+    update: '刷新',
+    tryWith: '试试这些金额',
+    footerMade: '用心为您的旅程打造。',
+    footerDisclaimer: '汇率仅供参考，实际汇率可能有所不同。',
+    languages: '语言',
+    quickAmounts: '快捷金额',
+    themeDark: '切换到深色模式',
+    themeLight: '切换到浅色模式',
+    themeSystem: '跟随设备主题',
+    themeCurrentSystem: '自动主题',
+    themeCurrentLight: '浅色主题',
+    themeCurrentDark: '深色主题',
+    install: '安装',
+    installHelp: '在 Safari 中轻点“分享”，然后选择“添加到主屏幕”即可安装 Yenly。',
+    guideEyebrow: 'YENLY 旅行指南',
+    guideTitle: '让东京旅行更方便。',
+    guideDescription: '出发前了解实用信息和旅行建议。',
+    guideHalalTitle: '东京清真餐厅',
+    guideHalalDescription: '寻找餐厅，并在预订前确认清真选项。',
+    guideMoneyTitle: '在涩谷兑换日元',
+    guideMoneyDescription: '比较兑换柜台、ATM取款和手续费。',
+    guideChargeSpotTitle: '租用 ChargeSPOT 充电宝',
+    guideChargeSpotDescription: '查找便利店里的租借点，了解如何借用和归还充电宝。',
+    guideEssentialsTitle: '附近实用地点',
+    guideEssentialsDescription: '查找储物柜、ATM、药店、便利店和公共厕所。',
+    guideBasicsTitle: '日本旅行基本礼仪',
+    guideBasicsDescription: '列车礼仪、小费、垃圾分类和紧急联系电话。',
+    guidePhrasesTitle: '旅行实用日语',
+    guidePhrasesDescription: '餐厅、便利店、问路和付款常用语，附罗马字和翻译。',
+    guideDirectoryTitle: '东京实用地点指南',
+    guideDirectoryDescription: '餐厅、购物、实用服务和观光地点。',
+    guideNav: '查看全部旅行指南',
+    alertEnable: '日元升值时提醒我',
+    alertDisable: '关闭日元提醒',
+    alertEnabledMessage: '已开启日元兑西非法郎和中非法郎提醒。Yenly 打开时会检查汇率。',
+    alertDisabledMessage: '提醒已关闭。',
+    alertPermissionDenied: '请在浏览器中允许通知，以接收提醒。',
+    alertUnsupported: '此浏览器不支持通知。',
+    alertStorageError: '无法在此设备上保存此设置。',
+    alertNotificationTitle: '日元兑 CFA 法郎升值',
+    alertNotificationBody: '最新参考汇率：{rates}',
+  },
 }
 
-const localeByLanguage = { fr: 'fr-FR', en: 'en-GB', ja: 'ja-JP' }
+const localeByLanguage = { fr: 'fr-FR', en: 'en-GB', ja: 'ja-JP', zh: 'zh-CN' }
+const htmlLanguageByLanguage = { fr: 'fr', en: 'en', ja: 'ja', zh: 'zh-CN' }
 const currencyOptions = (language) => currencies
   .map(({ code, names }) => `<option value="${code}">${code} — ${names[language]}</option>`)
   .join('')
@@ -231,9 +322,10 @@ app.innerHTML = `
       <div class="topbar-note"><span class="live-dot"></span> <span data-i18n="headerNote">Le change, en toute simplicité</span></div>
       <div class="topbar-actions">
         <div class="language-switch" role="group" aria-label="Langue">
-          <button type="button" class="language-button is-active" data-language="fr" aria-pressed="true">FR</button>
-          <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+          <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" class="language-button" data-language="fr" aria-pressed="false">FR</button>
           <button type="button" class="language-button" data-language="ja" aria-pressed="false">JP</button>
+          <button type="button" class="language-button" data-language="zh" aria-pressed="false">中文</button>
         </div>
         <button class="install-button" id="install" type="button" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="install">Installer</span></button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Thème automatique" title="Thème automatique">
@@ -357,6 +449,30 @@ app.innerHTML = `
             </span>
             <span class="guide-card-arrow" aria-hidden="true">↗</span>
           </a>
+          <a class="guide-preview-card" href="/guide/premiers-reflexes-japon.html">
+            <span class="guide-card-icon" aria-hidden="true">礼</span>
+            <span class="guide-card-copy">
+              <strong data-i18n="guideBasicsTitle">Premiers réflexes au Japon</strong>
+              <span data-i18n="guideBasicsDescription">Trains, pourboires, déchets et numéros utiles en cas de problème.</span>
+            </span>
+            <span class="guide-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="guide-preview-card" href="/guide/phrases-japon-voyage.html">
+            <span class="guide-card-icon" aria-hidden="true">あ</span>
+            <span class="guide-card-copy">
+              <strong data-i18n="guidePhrasesTitle">Le japonais utile en voyage</strong>
+              <span data-i18n="guidePhrasesDescription">Restaurant, konbini, directions et paiement : phrases, romaji et traductions.</span>
+            </span>
+            <span class="guide-card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="guide-preview-card" href="/guide/#essentiels">
+            <span class="guide-card-icon" aria-hidden="true">⌖</span>
+            <span class="guide-card-copy">
+              <strong data-i18n="guideEssentialsTitle">Essentiels à proximité</strong>
+              <span data-i18n="guideEssentialsDescription">Trouver des consignes, distributeurs, pharmacies, konbini et toilettes proches.</span>
+            </span>
+            <span class="guide-card-arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="guide-preview-card home-guide-feature" href="/guide/#annuaire">
             <span class="guide-card-icon" aria-hidden="true">⌖</span>
             <span class="guide-card-copy">
@@ -402,7 +518,7 @@ const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-
 let rates = null
 let ratesDate = null
 let ratesBase = null
-let currentLanguage = 'fr'
+let currentLanguage = 'en'
 let ratesError = null
 let activeRateRequest = null
 let rateRequestId = 0
@@ -733,7 +849,7 @@ function setLanguage(language) {
         : formatNumber(currentAmount, resultCurrencyCode)
     }
   }
-  document.documentElement.lang = language
+  document.documentElement.lang = htmlLanguageByLanguage[language]
   amountInput.lang = localeByLanguage[language]
   resultInput.lang = localeByLanguage[language]
   amountInput.inputMode = 'decimal'

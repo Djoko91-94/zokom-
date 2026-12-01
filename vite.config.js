@@ -18,6 +18,8 @@ export default defineConfig({
         halalTokyo: resolve(projectRoot, 'guide/restaurants-halal-tokyo.html'),
         shibuyaMoney: resolve(projectRoot, 'guide/change-yens-shibuya.html'),
         chargeSpot: resolve(projectRoot, 'guide/chargespot-konbini.html'),
+        travelBasics: resolve(projectRoot, 'guide/premiers-reflexes-japon.html'),
+        travelPhrases: resolve(projectRoot, 'guide/phrases-japon-voyage.html'),
       },
     },
   },

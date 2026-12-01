@@ -1063,6 +1063,10 @@ a.directory-card:hover {
   margin: 18px 0;
 }
 
+.travel-phrase-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+
 .phrase-list div {
   padding: 13px;
   border: 1px solid var(--border-soft);
@@ -1081,6 +1085,12 @@ a.directory-card:hover {
   margin: 0;
   color: var(--text-muted);
   font-size: 11px;
+}
+
+.phrase-list .phrase-romaji {
+  margin-bottom: 5px;
+  color: var(--green);
+  font-style: italic;
 }
 
 .guide-note,
