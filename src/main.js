@@ -337,7 +337,7 @@ app.innerHTML = `
       </div>
     </header>
 
-    <main>
+    <main class="home-main">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="heroEyebrow">VOTRE COMPAGNON DE VOYAGE</span></p>
@@ -518,7 +518,8 @@ const appleStatusMeta = document.querySelector('meta[name="apple-mobile-web-app-
 let rates = null
 let ratesDate = null
 let ratesBase = null
-let currentLanguage = 'en'
+const storedLanguage = localStorage.getItem('yenly-language')
+let currentLanguage = Object.prototype.hasOwnProperty.call(translations, storedLanguage) ? storedLanguage : 'en'
 let ratesError = null
 let activeRateRequest = null
 let rateRequestId = 0
@@ -839,6 +840,7 @@ function setLanguage(language) {
     activeAmountSide === 'from' ? null : resultCurrencyCode,
   )
   currentLanguage = language
+  localStorage.setItem('yenly-language', language)
   const copy = translations[language]
   if (Number.isFinite(currentAmount) && currentAmount >= 0) {
     if (activeAmountSide === 'from') {
