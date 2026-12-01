@@ -321,19 +321,25 @@ app.innerHTML = `
       </a>
       <div class="topbar-note"><span class="live-dot"></span> <span data-i18n="headerNote">Le change, en toute simplicité</span></div>
       <div class="topbar-actions">
-        <div class="language-switch" role="group" aria-label="Langue">
-          <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
-          <button type="button" class="language-button" data-language="fr" aria-pressed="false">FR</button>
-          <button type="button" class="language-button" data-language="ja" aria-pressed="false">JP</button>
-          <button type="button" class="language-button" data-language="zh" aria-pressed="false">中文</button>
-        </div>
         <button class="install-button" id="install" type="button" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="install">Installer</span></button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Thème automatique" title="Thème automatique">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <svg class="system-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8m-4-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-        <a class="topbar-link" href="#convertisseur"><span data-i18n="convert">Convertir</span> <span aria-hidden="true">↗</span></a>
+        <div class="language-menu">
+          <button class="language-menu-trigger" id="language-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
+            <span data-i18n="languages">Language</span>
+            <span class="language-current" id="language-current">EN</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="language-menu-list" id="language-menu-list" role="menu" aria-labelledby="language-menu-trigger" hidden>
+            <button type="button" class="language-button is-active" data-language="en" role="menuitemradio" aria-checked="true">English</button>
+            <button type="button" class="language-button" data-language="fr" role="menuitemradio" aria-checked="false">Français</button>
+            <button type="button" class="language-button" data-language="ja" role="menuitemradio" aria-checked="false">日本語</button>
+            <button type="button" class="language-button" data-language="zh" role="menuitemradio" aria-checked="false">中文</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -507,7 +513,10 @@ const swapButton = document.querySelector('#swap')
 const quickAmountButtons = document.querySelectorAll('[data-amount]')
 const languageButtons = document.querySelectorAll('[data-language]')
 const translatableElements = document.querySelectorAll('[data-i18n]')
-const languageSwitch = document.querySelector('.language-switch')
+const languageMenu = document.querySelector('.language-menu')
+const languageMenuTrigger = document.querySelector('#language-menu-trigger')
+const languageMenuList = document.querySelector('#language-menu-list')
+const languageCurrent = document.querySelector('#language-current')
 const metaDescription = document.querySelector('meta[name="description"]')
 const brandLink = document.querySelector('.brand')
 const quickAmounts = document.querySelector('.quick-amounts')
@@ -875,7 +884,6 @@ function setLanguage(language) {
   resultCurrencyCode = selectedTo
   swapButton.setAttribute('aria-label', copy.swap)
   swapButton.title = copy.swap
-  languageSwitch.setAttribute('aria-label', copy.languages)
   amountInput.setAttribute('aria-label', copy.amountAccessible)
   resultInput.setAttribute('aria-label', copy.receivedAmountAccessible)
   fromSelect.setAttribute('aria-label', copy.fromCurrency)
@@ -883,8 +891,10 @@ function setLanguage(language) {
   languageButtons.forEach((button) => {
     const active = button.dataset.language === language
     button.classList.toggle('is-active', active)
-    button.setAttribute('aria-pressed', String(active))
+    button.setAttribute('aria-checked', String(active))
   })
+  languageCurrent.textContent = { en: 'EN', fr: 'FR', ja: 'JP', zh: '中文' }[language]
+  languageMenuTrigger.setAttribute('aria-label', `${copy.languages}: ${languageCurrent.textContent}`)
   quickAmountButtons.forEach((button) => {
     const formattedAmount = formatAmount(Number(button.dataset.amount), language, true)
     button.textContent = language === 'fr' ? `${formattedAmount} ¥` : `¥${formattedAmount}`
@@ -1197,8 +1207,53 @@ if ('serviceWorker' in navigator && import.meta.env.DEV) {
   })
 }
 
-languageButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.language))
+function closeLanguageMenu(returnFocus = false) {
+  languageMenuList.hidden = true
+  languageMenuTrigger.setAttribute('aria-expanded', 'false')
+  if (returnFocus) languageMenuTrigger.focus()
+}
+
+languageMenuTrigger.addEventListener('click', () => {
+  const isOpening = languageMenuList.hidden
+  languageMenuList.hidden = !isOpening
+  languageMenuTrigger.setAttribute('aria-expanded', String(isOpening))
+  if (isOpening) {
+    const activeOption = [...languageButtons].find((button) => button.dataset.language === currentLanguage)
+    activeOption?.focus()
+  }
+})
+
+languageMenu.addEventListener('focusout', (event) => {
+  if (!languageMenu.contains(event.relatedTarget)) closeLanguageMenu()
+})
+
+languageButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    setLanguage(button.dataset.language)
+    closeLanguageMenu(true)
+  })
+
+  button.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeLanguageMenu(true)
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const direction = event.key === 'ArrowDown' ? 1 : -1
+      languageButtons[(index + direction + languageButtons.length) % languageButtons.length].focus()
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      languageButtons[event.key === 'Home' ? 0 : languageButtons.length - 1].focus()
+    }
+  })
+})
+
+document.addEventListener('click', (event) => {
+  if (!languageMenu.contains(event.target)) closeLanguageMenu()
+})
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !languageMenuList.hidden) closeLanguageMenu(true)
 })
 function prepareAmountInput(input, side) {
   const amount = parseLocalizedNumber(
