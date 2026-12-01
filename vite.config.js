@@ -17,6 +17,7 @@ export default defineConfig({
         guide: resolve(projectRoot, 'guide/index.html'),
         halalTokyo: resolve(projectRoot, 'guide/restaurants-halal-tokyo.html'),
         shibuyaMoney: resolve(projectRoot, 'guide/change-yens-shibuya.html'),
+        chargeSpot: resolve(projectRoot, 'guide/chargespot-konbini.html'),
       },
     },
   },

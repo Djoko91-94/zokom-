@@ -23,7 +23,7 @@ const translations = {
     heroEyebrow: 'VOTRE COMPAGNON DE VOYAGE',
     heroTitle: 'Le Japon, à portée<br />de <span>conversion.</span>',
     heroDescription: 'Un taux clair, un calcul instantané. Préparez votre prochain départ l’esprit léger.',
-    heroTrust: 'Taux de change mis à jour en temps réel',
+    heroTrust: 'Taux de change actualisés chaque jour',
     artLocation: "JAPON · 35° 41' N",
     artStamp: 'VOYAGE',
     converterEyebrow: 'CONVERTISSEUR DE DEVISES',
@@ -65,9 +65,20 @@ const translations = {
     guideHalalDescription: 'Trouver une table et vérifier les options halal avant de réserver.',
     guideMoneyTitle: 'Changer ses yens à Shibuya',
     guideMoneyDescription: 'Comparer bureaux de change, retraits et frais avant de payer.',
+    guideChargeSpotTitle: 'Louer une batterie ChargeSPOT',
+    guideChargeSpotDescription: 'Trouver un point dans un konbini et comprendre comment emprunter puis rendre la batterie.',
     guideDirectoryTitle: 'Annuaire des bonnes adresses',
     guideDirectoryDescription: 'Restaurants, shopping, services pratiques et lieux à visiter.',
     guideNav: 'Voir tous les guides',
+    alertEnable: 'M’alerter si le yen monte',
+    alertDisable: 'Désactiver l’alerte',
+    alertEnabledMessage: 'Alerte activée face au franc CFA (XOF et XAF). Elle fonctionne quand Yenly est ouvert.',
+    alertDisabledMessage: 'Alerte désactivée.',
+    alertPermissionDenied: 'Autorisez les notifications dans votre navigateur pour recevoir l’alerte.',
+    alertUnsupported: 'Les notifications ne sont pas disponibles dans ce navigateur.',
+    alertStorageError: 'Impossible d’enregistrer ce réglage sur cet appareil.',
+    alertNotificationTitle: 'Le yen monte face au franc CFA',
+    alertNotificationBody: 'Nouveau taux indicatif : {rates}',
   },
   en: {
     pageTitle: 'Yenly — Japanese Yen Converter',
@@ -78,7 +89,7 @@ const translations = {
     heroEyebrow: 'YOUR TRAVEL COMPANION',
     heroTitle: 'Japan, just a<br />conversion <span>away.</span>',
     heroDescription: 'Clear rates, instant calculations. Get ready for your next trip with peace of mind.',
-    heroTrust: 'Exchange rates updated live',
+    heroTrust: 'Exchange rates updated daily',
     artLocation: "JAPAN · 35° 41' N",
     artStamp: 'TRAVEL',
     converterEyebrow: 'CURRENCY CONVERTER',
@@ -120,9 +131,20 @@ const translations = {
     guideHalalDescription: 'Find a place to eat and check halal options before booking.',
     guideMoneyTitle: 'Exchanging yen in Shibuya',
     guideMoneyDescription: 'Compare exchange counters, cash withdrawals and fees.',
+    guideChargeSpotTitle: 'Rent a ChargeSPOT battery',
+    guideChargeSpotDescription: 'Find a convenience-store station and learn how to rent and return a battery.',
     guideDirectoryTitle: 'Tokyo places directory',
     guideDirectoryDescription: 'Restaurants, shopping, practical services and places to visit.',
     guideNav: 'Browse all guides',
+    alertEnable: 'Alert me when the yen rises',
+    alertDisable: 'Turn off yen alert',
+    alertEnabledMessage: 'Alert enabled against the CFA franc (XOF and XAF). It works while Yenly is open.',
+    alertDisabledMessage: 'Alert disabled.',
+    alertPermissionDenied: 'Allow browser notifications to receive the alert.',
+    alertUnsupported: 'Notifications are not available in this browser.',
+    alertStorageError: 'This setting could not be saved on this device.',
+    alertNotificationTitle: 'The yen is rising against the CFA franc',
+    alertNotificationBody: 'New indicative rate: {rates}',
   },
   ja: {
     pageTitle: 'Yenly — 日本円の通貨換算',
@@ -133,7 +155,7 @@ const translations = {
     heroEyebrow: '旅のおともに',
     heroTitle: '日本旅行を、<br /><span>もっと身近に。</span>',
     heroDescription: 'わかりやすい為替レートで、すぐに換算。次の旅の準備を気軽に始めましょう。',
-    heroTrust: '為替レートをリアルタイムで更新',
+    heroTrust: '為替レートは毎日更新',
     artLocation: '日本 · 北緯35°41′',
     artStamp: '旅行',
     converterEyebrow: '通貨換算',
@@ -175,9 +197,20 @@ const translations = {
     guideHalalDescription: '予約前にハラール対応を確認して、お店を探しましょう。',
     guideMoneyTitle: '渋谷で円を両替するには',
     guideMoneyDescription: '両替所、ATM、手数料を比べてから利用しましょう。',
+    guideChargeSpotTitle: 'ChargeSPOTのバッテリーを借りる',
+    guideChargeSpotDescription: 'コンビニなどの設置場所と、借り方・返し方を確認できます。',
     guideDirectoryTitle: '東京のおすすめスポット',
     guideDirectoryDescription: 'レストラン、ショッピング、便利なサービス、観光スポット。',
     guideNav: 'すべてのガイドを見る',
+    alertEnable: '円高の通知を受け取る',
+    alertDisable: '円高アラートを停止',
+    alertEnabledMessage: 'CFAフラン（XOF・XAF）に対する通知を設定しました。Yenlyを開いている間に通知します。',
+    alertDisabledMessage: '通知を停止しました。',
+    alertPermissionDenied: '通知を受け取るには、ブラウザーの通知を許可してください。',
+    alertUnsupported: 'このブラウザーでは通知を利用できません。',
+    alertStorageError: 'この端末に設定を保存できませんでした。',
+    alertNotificationTitle: 'CFAフランに対して円高になりました',
+    alertNotificationBody: '新しい参考レート：{rates}',
   },
 }
 
@@ -278,8 +311,12 @@ app.innerHTML = `
           <div class="converter-divider"></div>
           <div class="converter-bottom">
             <div class="rate-line"><span class="rate-icon" aria-hidden="true">↗</span><span id="rate-line">Chargement du taux…</span></div>
-            <button class="refresh-button" id="refresh" type="button"><span aria-hidden="true">↻</span> <span data-i18n="update">Actualiser</span></button>
+            <div class="converter-actions">
+              <button class="refresh-button" id="refresh" type="button"><span aria-hidden="true">↻</span> <span data-i18n="update">Actualiser</span></button>
+              <button class="alert-toggle" id="yen-alert-toggle" type="button" aria-pressed="false">M’alerter si le yen monte</button>
+            </div>
           </div>
+          <p class="alert-status" id="yen-alert-status" role="status" aria-live="polite"></p>
           <p class="error-message" id="error-message" role="alert" hidden></p>
         </div>
 
@@ -312,6 +349,14 @@ app.innerHTML = `
             </span>
             <span class="guide-card-arrow" aria-hidden="true">↗</span>
           </a>
+          <a class="guide-preview-card" href="/guide/chargespot-konbini.html">
+            <span class="guide-card-icon" aria-hidden="true">充</span>
+            <span class="guide-card-copy">
+              <strong data-i18n="guideChargeSpotTitle">Louer une batterie ChargeSPOT</strong>
+              <span data-i18n="guideChargeSpotDescription">Trouver un point dans un konbini et comprendre comment emprunter puis rendre la batterie.</span>
+            </span>
+            <span class="guide-card-arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="guide-preview-card home-guide-feature" href="/guide/#annuaire">
             <span class="guide-card-icon" aria-hidden="true">⌖</span>
             <span class="guide-card-copy">
@@ -340,6 +385,8 @@ const rateLine = document.querySelector('#rate-line')
 const rateStatus = document.querySelector('#rate-status')
 const errorMessage = document.querySelector('#error-message')
 const refreshButton = document.querySelector('#refresh')
+const yenAlertToggle = document.querySelector('#yen-alert-toggle')
+const yenAlertStatus = document.querySelector('#yen-alert-status')
 const swapButton = document.querySelector('#swap')
 const quickAmountButtons = document.querySelectorAll('[data-amount]')
 const languageButtons = document.querySelectorAll('[data-language]')
@@ -364,6 +411,98 @@ let themePreference = 'system'
 let ratesAreCached = false
 let activeAmountSide = 'from'
 let resultCurrencyCode = 'EUR'
+let yenAlertEnabled = false
+let yenAlertStatusKey = null
+let lastRateRequestAt = 0
+const yenAlertPreferenceKey = 'yenly-yen-cfa-alert-enabled'
+const yenAlertSnapshotKey = 'yenly-yen-cfa-alert-snapshot'
+const cfaCurrencies = ['XOF', 'XAF']
+const rateRefreshIntervalMs = 6 * 60 * 60 * 1000
+
+try {
+  yenAlertEnabled = localStorage.getItem(yenAlertPreferenceKey) === 'true'
+} catch (error) {
+  console.warn('Yenly could not read the yen alert preference.', error)
+}
+
+function updateYenAlertControl() {
+  const copy = translations[currentLanguage]
+  yenAlertToggle.textContent = yenAlertEnabled ? copy.alertDisable : copy.alertEnable
+  yenAlertToggle.setAttribute('aria-pressed', String(yenAlertEnabled))
+  let statusKey = yenAlertStatusKey || (yenAlertEnabled ? 'alertEnabledMessage' : 'alertDisabledMessage')
+  if (yenAlertEnabled && typeof Notification === 'undefined') statusKey = 'alertUnsupported'
+  else if (yenAlertEnabled && Notification.permission !== 'granted') statusKey = 'alertPermissionDenied'
+  yenAlertStatus.textContent = copy[statusKey]
+}
+
+function saveYenAlertSnapshot(rateData, date) {
+  const jpyRate = rateData.JPY
+  const snapshotRates = Object.fromEntries(
+    cfaCurrencies.map((code) => [code, rateData[code] / jpyRate]),
+  )
+
+  if (!Number.isFinite(jpyRate) || jpyRate <= 0
+    || cfaCurrencies.some((code) => !Number.isFinite(snapshotRates[code]) || snapshotRates[code] <= 0)) {
+    return false
+  }
+
+  try {
+    localStorage.setItem(yenAlertSnapshotKey, JSON.stringify({
+      updatedAt: date.toISOString(),
+      rates: snapshotRates,
+    }))
+    return true
+  } catch (error) {
+    console.warn('Yenly could not save the yen alert baseline.', error)
+    return false
+  }
+}
+
+function checkForYenIncrease(rateData, date) {
+  if (!yenAlertEnabled) return
+
+  const jpyRate = rateData.JPY
+  const currentRates = Object.fromEntries(
+    cfaCurrencies.map((code) => [code, rateData[code] / jpyRate]),
+  )
+  if (!Number.isFinite(jpyRate) || jpyRate <= 0
+    || cfaCurrencies.some((code) => !Number.isFinite(currentRates[code]) || currentRates[code] <= 0)) {
+    return
+  }
+
+  let previousSnapshot
+  try {
+    previousSnapshot = JSON.parse(localStorage.getItem(yenAlertSnapshotKey) || 'null')
+  } catch (error) {
+    console.warn('Yenly found an invalid yen alert baseline.', error)
+  }
+
+  const previousDate = new Date(previousSnapshot?.updatedAt)
+  if (!previousSnapshot?.rates || !Number.isFinite(previousDate.getTime())) {
+    saveYenAlertSnapshot(rateData, date)
+    return
+  }
+  if (date <= previousDate) return
+
+  const increasedCurrencies = cfaCurrencies.filter((code) =>
+    Number.isFinite(previousSnapshot.rates[code]) && currentRates[code] > previousSnapshot.rates[code],
+  )
+  if (increasedCurrencies.length > 0 && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    const formattedRates = increasedCurrencies
+      .map((code) => `1 JPY = ${formatAmount(currentRates[code], currentLanguage, true, 4)} ${code}`)
+      .join(' · ')
+    try {
+      new Notification(translations[currentLanguage].alertNotificationTitle, {
+        body: translations[currentLanguage].alertNotificationBody.replace('{rates}', formattedRates),
+        tag: 'yenly-jpy-cfa-increase',
+      })
+    } catch (error) {
+      console.warn('Yenly could not display a yen alert notification.', error)
+    }
+  }
+
+  saveYenAlertSnapshot(rateData, date)
+}
 
 function getInitialThemePreference() {
   try {
@@ -637,6 +776,7 @@ function setLanguage(language) {
     const errorCopy = rates ? copy.cachedError : copy.error
     errorMessage.textContent = errorCopy.replace('{detail}', ratesError)
   }
+  updateYenAlertControl()
   updateRateStatus()
   renderConversion()
 }
@@ -694,6 +834,7 @@ async function loadRates() {
   activeRateRequest = controller
   const requestId = ++rateRequestId
   const requestedBase = fromSelect.value
+  lastRateRequestAt = Date.now()
 
   const cachedRates = readCachedRates(requestedBase)
   rates = cachedRates?.rates ?? null
@@ -735,6 +876,7 @@ async function loadRates() {
     ratesBase = requestedBase
     ratesAreCached = false
     saveRatesCache(requestedBase, newRates, ratesDate)
+    checkForYenIncrease(newRates, ratesDate)
     updateRateStatus()
     renderConversion()
   } catch (error) {
@@ -759,6 +901,71 @@ async function loadRates() {
       activeRateRequest = null
       refreshButton.disabled = false
     }
+  }
+}
+
+async function toggleYenAlert() {
+  if (yenAlertEnabled) {
+    try {
+      localStorage.removeItem(yenAlertPreferenceKey)
+      localStorage.removeItem(yenAlertSnapshotKey)
+    } catch (error) {
+      console.warn('Yenly could not disable the yen alert.', error)
+      yenAlertStatusKey = 'alertStorageError'
+      updateYenAlertControl()
+      return
+    }
+
+    yenAlertEnabled = false
+    yenAlertStatusKey = 'alertDisabledMessage'
+    updateYenAlertControl()
+    return
+  }
+
+  if (!window.isSecureContext || typeof Notification === 'undefined') {
+    yenAlertStatusKey = 'alertUnsupported'
+    updateYenAlertControl()
+    return
+  }
+
+  let permission
+  try {
+    permission = Notification.permission === 'granted'
+      ? 'granted'
+      : await Notification.requestPermission()
+  } catch (error) {
+    console.warn('Yenly could not request notification permission.', error)
+    yenAlertStatusKey = 'alertPermissionDenied'
+    updateYenAlertControl()
+    return
+  }
+
+  if (permission !== 'granted') {
+    yenAlertStatusKey = 'alertPermissionDenied'
+    updateYenAlertControl()
+    return
+  }
+
+  try {
+    localStorage.setItem(yenAlertPreferenceKey, 'true')
+  } catch (error) {
+    console.warn('Yenly could not save the yen alert preference.', error)
+    yenAlertStatusKey = 'alertStorageError'
+    updateYenAlertControl()
+    return
+  }
+
+  yenAlertEnabled = true
+  yenAlertStatusKey = 'alertEnabledMessage'
+  if (rates && ratesDate && !saveYenAlertSnapshot(rates, ratesDate)) {
+    yenAlertStatusKey = 'alertStorageError'
+  }
+  updateYenAlertControl()
+}
+
+function refreshRatesIfStale() {
+  if (!document.hidden && Date.now() - lastRateRequestAt >= rateRefreshIntervalMs) {
+    loadRates()
   }
 }
 
@@ -969,6 +1176,9 @@ quickAmountButtons.forEach((button) => {
   })
 })
 refreshButton.addEventListener('click', loadRates)
+yenAlertToggle.addEventListener('click', toggleYenAlert)
+window.setInterval(refreshRatesIfStale, rateRefreshIntervalMs)
+document.addEventListener('visibilitychange', refreshRatesIfStale)
 
 const requestedAmount = new URLSearchParams(window.location.search).get('amount')
 if (requestedAmount !== null) {

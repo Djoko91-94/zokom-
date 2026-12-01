@@ -673,6 +673,35 @@ h2 {
   gap: 15px;
 }
 
+.converter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert-toggle {
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.alert-toggle[aria-pressed='true'] {
+  background: var(--green-soft);
+}
+
+.alert-status {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .rate-line {
   display: flex;
   align-items: center;
@@ -2075,7 +2104,8 @@ a.directory-card:hover {
   }
 
   .rate-line,
-  .refresh-button {
+  .refresh-button,
+  .alert-toggle {
     font-size: 10px;
   }
 }
