@@ -47,9 +47,11 @@ function translateDynamicNode(node, pageCopy, commonAria, sources) {
 export default function GuideApp() {
   const { locale } = useLocale()
   const content = useIntlayer('guide-pages')
-  const pagePath = window.location.pathname === '/guide'
+  const currentPath = window.location.pathname
+  const pagePath = currentPath === '/guide'
+    || currentPath === '/guide/index.html'
     ? '/guide/'
-    : window.location.pathname
+    : currentPath
   const pageCopy = content.pages[pagePath]
   const template = guideTemplates[pagePath]
   const dynamicSources = useRef({ text: new WeakMap(), attributes: new WeakMap() })
