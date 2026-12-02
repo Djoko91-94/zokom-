@@ -931,6 +931,10 @@ h2 {
   height: 76px;
 }
 
+.guide-topbar .language-menu {
+  margin-left: auto;
+}
+
 .guide-nav {
   display: flex;
   align-items: center;
@@ -2056,7 +2060,22 @@ a.directory-card:hover {
   .guide-topbar {
     min-height: 75px;
     height: auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .guide-topbar .brand {
+    order: 1;
+  }
+
+  .guide-topbar .language-menu {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .guide-topbar .guide-nav {
+    order: 3;
+    flex-basis: 100%;
   }
 
   .guide-nav {
