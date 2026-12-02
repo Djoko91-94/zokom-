@@ -1,10 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-
+import react from '@vitejs/plugin-react'
+import { intlayer } from 'vite-intlayer'
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
+  plugins: [react(), intlayer()],
   server: {
     host: '0.0.0.0',
     port: 5180,

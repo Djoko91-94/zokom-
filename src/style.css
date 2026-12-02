@@ -433,6 +433,10 @@ h1 span {
   color: var(--green);
 }
 
+.hero-title-prefix {
+  color: var(--ink);
+}
+
 .hero-description {
   max-width: 390px;
   margin-bottom: 25px;

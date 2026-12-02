@@ -9,9 +9,15 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "^8.3.6"
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.3.6",
+    "vite-intlayer": "^9.9.6"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.0"
+    "@supabase/supabase-js": "^2.119.0",
+    "intlayer": "^9.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-intlayer": "^9.9.4"
   }
 }
