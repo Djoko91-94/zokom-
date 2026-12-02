@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useIntlayer, useLocale } from 'react-intlayer'
 
 const languages = [
-  { locale: 'en', label: 'English', code: 'EN' },
-  { locale: 'fr', label: 'Français', code: 'FR' },
-  { locale: 'ja', label: '日本語', code: 'JP' },
-  { locale: 'zh-CN', label: '中文', code: '中文' },
+  { key: 'en', locale: 'en', label: 'English', code: 'EN' },
+  { key: 'fr', locale: 'fr', label: 'Français', code: 'FR' },
+  { key: 'ja', locale: 'ja', label: '日本語', code: 'JP' },
+  { key: 'zh', locale: 'zh-CN', label: '中文', code: '中文' },
 ]
 
-export default function Header({ themePreference, effectiveTheme, onToggleTheme }) {
+export default function Header({ headerNote, themePreference, effectiveTheme, onToggleTheme }) {
   const copy = useIntlayer('navigation').copy
   const { locale, setLocale } = useLocale()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -59,9 +59,10 @@ export default function Header({ themePreference, effectiveTheme, onToggleTheme 
     }
   }, [menuOpen])
 
-  const selectLanguage = (nextLocale) => {
+  const selectLanguage = (languageKey) => {
+    const nextLocale = languageKey === 'zh' ? 'zh-CN' : languageKey
     try {
-      localStorage.setItem('yenly-language', nextLocale === 'zh-CN' ? 'zh' : nextLocale)
+      localStorage.setItem('yenly-language', languageKey)
     } catch (error) {
       console.warn('Yenly could not save the selected language.', error)
     }
@@ -104,7 +105,7 @@ export default function Header({ themePreference, effectiveTheme, onToggleTheme 
       </a>
       <div className="topbar-note">
         <span className="live-dot" />
-        <span>{copy.headerNote}</span>
+        <span>{headerNote}</span>
       </div>
       <div className="topbar-actions">
         <button className="install-button" type="button" onClick={handleInstall} hidden={!canInstall}>
@@ -158,13 +159,14 @@ export default function Header({ themePreference, effectiveTheme, onToggleTheme 
           >
             {languages.map((item, index) => (
               <button
-                key={item.locale}
+                key={item.key}
                 ref={(element) => { languageButtonRefs.current[index] = element }}
                 type="button"
                 className={`language-button${item.locale === language.locale ? ' is-active' : ''}`}
+                data-language={item.key}
                 role="menuitemradio"
                 aria-checked={item.locale === language.locale}
-                onClick={() => selectLanguage(item.locale)}
+                onClick={() => selectLanguage(item.key)}
                 onKeyDown={(event) => handleLanguageMenuKeyDown(event, index)}
               >
                 {item.label}

@@ -10,6 +10,7 @@ import { useYenly } from './hooks/useYenly.js'
 
 export default function App() {
   const { locale } = useLocale()
+  const appContent = useIntlayer('yenly-app')
   const navigationCopy = useIntlayer('navigation').copy
   const language = getLanguage(locale)
   const state = useYenly(locale)
@@ -98,13 +99,14 @@ export default function App() {
   return (
     <div className="page-shell">
       <Header
+        headerNote={appContent.headerNote}
         themePreference={state.themePreference}
         effectiveTheme={state.effectiveTheme}
         onToggleTheme={state.toggleTheme}
       />
       <main className="home-main">
         <Hero />
-        <ConverterCard state={state} locale={language} />
+        <ConverterCard state={state} locale={language} title={appContent.converterTitle} />
         <GuideGrid />
         <Footer />
       </main>

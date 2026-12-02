@@ -1,7 +1,7 @@
 import { useIntlayer } from 'react-intlayer'
 import { currencies, formatAmount } from '../currencies.js'
 
-export default function ConverterCard({ state, locale }) {
+export default function ConverterCard({ state, locale, title }) {
   const copy = useIntlayer('converter').copy
 
   return (
@@ -9,7 +9,7 @@ export default function ConverterCard({ state, locale }) {
       <div className="section-heading">
         <div>
           <p className="eyebrow"><span className="eyebrow-line" /> <span>{copy.eyebrow}</span></p>
-          <h2 id="converter-title">{copy.title}</h2>
+          <h2 id="converter-title">{title}</h2>
         </div>
         <div className="update-chip"><span className="live-dot" /><span>{state.rateStatus}</span></div>
       </div>

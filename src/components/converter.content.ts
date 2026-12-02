@@ -6,7 +6,6 @@ const converterContent = {
     copy: t({
       en: {
         eyebrow: 'CURRENCY CONVERTER',
-        title: 'What’s your yen worth?',
         sending: 'You send',
         receiving: 'You receive approx.',
         amountAccessible: 'Amount to convert',
@@ -38,7 +37,6 @@ const converterContent = {
       },
       fr: {
         eyebrow: 'CONVERTISSEUR DE DEVISES',
-        title: 'Combien vaut votre yen ?',
         sending: 'Vous envoyez',
         receiving: 'Vous recevez environ',
         amountAccessible: 'Montant à convertir',
@@ -70,7 +68,6 @@ const converterContent = {
       },
       ja: {
         eyebrow: '通貨換算',
-        title: '円はいくらになる？',
         sending: '換算する金額',
         receiving: '換算後の金額（目安）',
         amountAccessible: '換算する金額',
@@ -102,7 +99,6 @@ const converterContent = {
       },
       'zh-CN': {
         eyebrow: '货币换算器',
-        title: '日元值多少钱？',
         sending: '您支付',
         receiving: '预计可兑换',
         amountAccessible: '要换算的金额',
