@@ -11,6 +11,18 @@ create table if not exists public.review_moderators (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.site_analysis_usage (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  usage_date date not null,
+  request_count integer not null check (request_count > 0),
+  primary key (user_id, usage_date)
+);
+
+create table if not exists public.site_analysis_global_usage (
+  usage_date date primary key,
+  request_count integer not null check (request_count > 0)
+);
+
 create table if not exists public.places (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique check (slug ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'),
@@ -168,6 +180,51 @@ begin
 end;
 $$;
 
+create or replace function public.consume_site_analysis_quota(
+  p_user_id uuid,
+  p_daily_limit integer,
+  p_global_daily_limit integer
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  usage_date_utc date := (timezone('utc', now()))::date;
+begin
+  if p_daily_limit < 1 or p_daily_limit > 10
+    or p_global_daily_limit < 1 or p_global_daily_limit > 100 then
+    raise exception 'Invalid daily analysis limit.';
+  end if;
+
+  insert into public.site_analysis_global_usage as global_usage (usage_date, request_count)
+  values (usage_date_utc, 1)
+  on conflict (usage_date)
+  do update set request_count = global_usage.request_count + 1
+  where global_usage.request_count < p_global_daily_limit;
+
+  if not found then
+    return false;
+  end if;
+
+  insert into public.site_analysis_usage as user_usage (user_id, usage_date, request_count)
+  values (p_user_id, usage_date_utc, 1)
+  on conflict (user_id, usage_date)
+  do update set request_count = user_usage.request_count + 1
+  where user_usage.request_count < p_daily_limit;
+
+  if not found then
+    update public.site_analysis_global_usage
+    set request_count = request_count - 1
+    where usage_date = usage_date_utc;
+    return false;
+  end if;
+
+  return true;
+end;
+$$;
+
 drop trigger if exists places_set_updated_at on public.places;
 create trigger places_set_updated_at
   before update on public.places
@@ -180,6 +237,8 @@ create trigger reviews_set_updated_at
 
 alter table public.profiles enable row level security;
 alter table public.review_moderators enable row level security;
+alter table public.site_analysis_usage enable row level security;
+alter table public.site_analysis_global_usage enable row level security;
 alter table public.places enable row level security;
 alter table public.reviews enable row level security;
 
@@ -291,3 +350,6 @@ grant select, insert, update, delete on public.reviews to authenticated;
 grant select on public.reviews to anon;
 grant select on public.place_review_stats to anon, authenticated;
 grant execute on function public.is_review_moderator() to anon, authenticated;
+revoke all on table public.site_analysis_usage, public.site_analysis_global_usage from public, anon, authenticated;
+revoke all on function public.consume_site_analysis_quota(uuid, integer, integer) from public, anon, authenticated;
+grant execute on function public.consume_site_analysis_quota(uuid, integer, integer) to service_role;

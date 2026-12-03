@@ -10,6 +10,78 @@ export default {
       'pratique.': 'practical.',
       'Repérez les services utiles, les bonnes adresses et les lieux à découvrir à Tokyo.':
         'Find useful services, great places and sights to discover in Tokyo.',
+      'À NE PAS MANQUER': 'DON’T MISS',
+      'Tokyo en photos : trois lieux à découvrir': 'Tokyo in photos: three places to explore',
+      'Quelques idées pour commencer votre visite, avec des photos et un accès direct à la carte.':
+        'Three ideas to start exploring, with photos and direct links to the map.',
+      '@alt:Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        'The red Kaminarimon Gate and its giant lantern in Asakusa.',
+      '@alt:Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        'Night view of Shibuya Crossing from a nearby building.',
+      '@alt:Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        'Tokyo Tower glowing among the city buildings at night.',
+      'REPÈRES DU QUOTIDIEN': 'EVERYDAY ESSENTIALS',
+      'Konbini, pharmacies et ATM en photos': 'Convenience stores, pharmacies and ATMs in photos',
+      '7-Eleven, Lawson, FamilyMart, pharmacies et ATM Lawson Bank : repérez les enseignes utiles. Photos illustratives ; les horaires et services varient selon le magasin.':
+        '7-Eleven, Lawson, FamilyMart, pharmacies and Lawson Bank ATMs: spot useful places. Photos are illustrative; hours and services vary by store.',
+      '@alt:Façade d’un magasin 7-Eleven à Katsushika, Tokyo.':
+        'Exterior of a 7-Eleven store in Katsushika, Tokyo.',
+      '@alt:Façade d’un magasin Lawson à enseigne bleue à Osaka.':
+        'Exterior of a Lawson convenience store with a blue sign in Osaka.',
+      '@alt:Façade d’un magasin FamilyMart au Japon.':
+        'Exterior of a FamilyMart store in Japan.',
+      '@alt:Entrée d’une pharmacie Matsumoto Kiyoshi à Himeji.':
+        'Entrance to a Matsumoto Kiyoshi drugstore in Himeji.',
+      '@alt:Distributeur Lawson Bank à l’intérieur d’un magasin Lawson à Tokyo.':
+        'Lawson Bank ATM inside a Lawson store in Tokyo.',
+      KONBINI: 'CONVENIENCE STORE',
+      'Une supérette pratique pour les achats rapides et les services du quotidien.':
+        'A handy convenience store for quick shopping and everyday services.',
+      'Lawson': 'Lawson',
+      'Une autre grande enseigne japonaise de konbini, reconnaissable à son logo bleu.':
+        'Another major Japanese convenience-store chain, recognizable by its blue sign.',
+      'Repérez son enseigne verte et bleue dans les rues japonaises.':
+        'Look for its green and blue sign on Japanese streets.',
+      'Exemple de Matsumoto Kiyoshi ; vérifiez les horaires et les services proposés sur place.':
+        'An example of Matsumoto Kiyoshi; check opening hours and available services on site.',
+      'Un distributeur Lawson Bank photographié dans un magasin Lawson.':
+        'A Lawson Bank ATM photographed inside a Lawson store.',
+      'Photo : 7-Eleven à Katsushika, Tokyo — LERK / Wikimedia Commons':
+        'Photo: 7-Eleven in Katsushika, Tokyo — LERK / Wikimedia Commons',
+      'Photo : Lawson Imafuku-Tsurumi-Higashi, Osaka — Tokumeigakarinoaoshima / Wikimedia Commons':
+        'Photo: Lawson Imafuku-Tsurumi-Higashi, Osaka — Tokumeigakarinoaoshima / Wikimedia Commons',
+      'Photo : FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons':
+        'Photo: FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons',
+      'Photo : Matsumoto Kiyoshi, Himeji — Corpse Reviver / Wikimedia Commons':
+        'Photo: Matsumoto Kiyoshi, Himeji — Corpse Reviver / Wikimedia Commons',
+      'Photo : ATM Lawson Bank, Toshima — Momiji.Takinogawa / Wikimedia Commons':
+        'Photo: Lawson Bank ATM, Toshima — Momiji.Takinogawa / Wikimedia Commons',
+      'CC BY-SA 4.0': 'CC BY-SA 4.0',
+      'CC BY-SA 3.0': 'CC BY-SA 3.0',
+      'Image recadrée et redimensionnée.': 'Image cropped and resized.',
+      'Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        'The red Kaminarimon Gate and its giant lantern in Asakusa.',
+      'Photo : Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons':
+        'Photo: Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons',
+      'domaine public': 'public domain',
+      'Sensō-ji et Asakusa': 'Sensō-ji & Asakusa',
+      'Admirez la grande lanterne de Kaminarimon, puis parcourez Nakamise-dōri jusqu’au temple Sensō-ji.':
+        'See the giant lantern at Kaminarimon, then walk along Nakamise-dōri to Sensō-ji Temple.',
+      'Ouvrir la carte': 'Open map',
+      'Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        'Night view of Shibuya Crossing from a nearby building.',
+      'Shibuya Crossing et Hachikō': 'Shibuya Crossing & Hachikō',
+      'Observez le célèbre carrefour piéton, puis découvrez la place Hachikō et les rues animées de Shibuya.':
+        'Take in the famous pedestrian crossing, then visit Hachikō Square and the lively streets of Shibuya.',
+      'Photo : Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons':
+        'Photo: Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons',
+      'Image redimensionnée et recadrée.': 'Image resized and cropped.',
+      'Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        'Tokyo Tower glowing among the city buildings at night.',
+      'Admirez la ville depuis la tour et découvrez Minato à la tombée de la nuit. Vérifiez les horaires et les tarifs avant votre visite.':
+        'See the city from the tower and explore Minato after dark. Check opening hours and ticket prices before visiting.',
+      'Photo : Tokyo Tower, Minato City — David Kernan / Wikimedia Commons':
+        'Photo: Tokyo Tower, Minato City — David Kernan / Wikimedia Commons',
       Voyageur: 'Traveler',
       'Vie quotidienne / Résident': 'Daily life / Resident',
       Services: 'Services',
@@ -169,6 +241,76 @@ export default {
       'pratique.': 'もっと便利に。',
       'Repérez les services utiles, les bonnes adresses et les lieux à découvrir à Tokyo.':
         '東京で役立つサービス、おすすめスポット、見どころを探しましょう。',
+      'À NE PAS MANQUER': '見逃せないスポット',
+      'Tokyo en photos : trois lieux à découvrir': '写真で見る東京：訪れたい3つのスポット',
+      'Quelques idées pour commencer votre visite, avec des photos et un accès direct à la carte.':
+        '東京観光のはじめにおすすめの3スポットを、写真と地図リンク付きで紹介します。',
+      '@alt:Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        '浅草にある赤い雷門と大きな提灯。',
+      '@alt:Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        '近くの建物から見た夜の渋谷スクランブル交差点。',
+      '@alt:Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        '夜の東京の街並みの中にライトアップされた東京タワー。',
+      'Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        '浅草にある赤い雷門と大きな提灯。',
+      'Photo : Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons':
+        '写真：Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons',
+      'domaine public': 'パブリックドメイン',
+      'Sensō-ji et Asakusa': '浅草寺と浅草',
+      'Admirez la grande lanterne de Kaminarimon, puis parcourez Nakamise-dōri jusqu’au temple Sensō-ji.':
+        '雷門の大きな提灯を見学し、仲見世通りを歩いて浅草寺へ向かいましょう。',
+      'Ouvrir la carte': '地図を開く',
+      'Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        '近くの建物から見た夜の渋谷スクランブル交差点。',
+      'Shibuya Crossing et Hachikō': '渋谷スクランブル交差点とハチ公',
+      'Observez le célèbre carrefour piéton, puis découvrez la place Hachikō et les rues animées de Shibuya.':
+        '有名なスクランブル交差点を眺めた後、ハチ公広場や渋谷のにぎやかな通りを訪れてみましょう。',
+      'Photo : Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons':
+        '写真：Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons',
+      'Image redimensionnée et recadrée.': '画像はリサイズおよびトリミングされています。',
+      'Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        '夜の東京の街並みの中にライトアップされた東京タワー。',
+      'Admirez la ville depuis la tour et découvrez Minato à la tombée de la nuit. Vérifiez les horaires et les tarifs avant votre visite.':
+        'タワーから街を眺め、夜の港区を散策しましょう。訪問前に営業時間と料金をご確認ください。',
+      'Photo : Tokyo Tower, Minato City — David Kernan / Wikimedia Commons':
+        '写真：Tokyo Tower, Minato City — David Kernan / Wikimedia Commons',
+      'REPÈRES DU QUOTIDIEN': '日常生活に役立つ場所',
+      'Konbini, pharmacies et ATM en photos': '写真で見るコンビニ・薬局・ATM',
+      '7-Eleven, Lawson, FamilyMart, pharmacies et ATM Lawson Bank : repérez les enseignes utiles. Photos illustratives ; les horaires et services varient selon le magasin.':
+        '7-Eleven、Lawson、FamilyMart、薬局、Lawson Bank ATMなど、便利な場所を写真で紹介します。写真はイメージです。営業時間やサービスは店舗によって異なります。',
+      '@alt:Façade d’un magasin 7-Eleven à Katsushika, Tokyo.':
+        '東京・葛飾にある7-Elevenの外観。',
+      '@alt:Façade d’un magasin Lawson à enseigne bleue à Osaka.':
+        '大阪にある青い看板のLawson店舗の外観。',
+      '@alt:Façade d’un magasin FamilyMart au Japon.':
+        '日本にあるFamilyMartの外観。',
+      '@alt:Entrée d’une pharmacie Matsumoto Kiyoshi à Himeji.':
+        '姫路にあるマツモトキヨシの入口。',
+      '@alt:Distributeur Lawson Bank à l’intérieur d’un magasin Lawson à Tokyo.':
+        '東京のLawson店内にあるローソン銀行ATM。',
+      KONBINI: 'コンビニ',
+      'Une supérette pratique pour les achats rapides et les services du quotidien.':
+        '買い物や日常のサービスに便利なコンビニです。',
+      'Lawson': 'Lawson',
+      'Une autre grande enseigne japonaise de konbini, reconnaissable à son logo bleu.':
+        '青い看板が目印の、日本の大手コンビニチェーンのひとつです。',
+      'Repérez son enseigne verte et bleue dans les rues japonaises.':
+        '日本の街で緑と青の看板を目印に探してみてください。',
+      'Exemple de Matsumoto Kiyoshi ; vérifiez les horaires et les services proposés sur place.':
+        'マツモトキヨシの店舗例です。営業時間やサービスは現地でご確認ください。',
+      'Un distributeur Lawson Bank photographié dans un magasin Lawson.':
+        'Lawson店内に設置されたローソン銀行ATMです。',
+      'Photo : 7-Eleven à Katsushika, Tokyo — LERK / Wikimedia Commons':
+        '写真：東京・葛飾の7-Eleven — LERK / Wikimedia Commons',
+      'Photo : Lawson Imafuku-Tsurumi-Higashi, Osaka — Tokumeigakarinoaoshima / Wikimedia Commons':
+        '写真：大阪のLawson Imafuku-Tsurumi-Higashi — Tokumeigakarinoaoshima / Wikimedia Commons',
+      'Photo : FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons':
+        '写真：FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons',
+      'Photo : Matsumoto Kiyoshi, Himeji — Corpse Reviver / Wikimedia Commons':
+        '写真：姫路のマツモトキヨシ — Corpse Reviver / Wikimedia Commons',
+      'Photo : ATM Lawson Bank, Toshima — Momiji.Takinogawa / Wikimedia Commons':
+        '写真：豊島区のローソン銀行ATM — Momiji.Takinogawa / Wikimedia Commons',
+      'Image recadrée et redimensionnée.': '画像はリサイズおよびトリミングされています。',
       Voyageur: '旅行者',
       'Vie quotidienne / Résident': '日常生活／居住者',
       Services: 'サービス',
@@ -328,6 +470,76 @@ export default {
       'pratique.': '实用指南。',
       'Repérez les services utiles, les bonnes adresses et les lieux à découvrir à Tokyo.':
         '探索东京的实用服务、好去处和热门景点。',
+      'À NE PAS MANQUER': '不容错过',
+      'Tokyo en photos : trois lieux à découvrir': '东京照片集：三处值得一游的景点',
+      'Quelques idées pour commencer votre visite, avec des photos et un accès direct à la carte.':
+        '精选三处适合开启东京之旅的地点，附有照片和地图入口。',
+      '@alt:Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        '浅草红色的雷门和巨型灯笼。',
+      '@alt:Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        '从附近建筑俯瞰夜晚的涩谷十字路口。',
+      '@alt:Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        '夜色中，东京塔在城市建筑之间亮起。',
+      'Le grand portail rouge Kaminarimon et son lampion, à Asakusa.':
+        '浅草红色的雷门和巨型灯笼。',
+      'Photo : Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons':
+        '照片：Kaminarimon, Sensō-ji — Daderot / Wikimedia Commons',
+      'domaine public': '公有领域',
+      'Sensō-ji et Asakusa': '浅草寺与浅草',
+      'Admirez la grande lanterne de Kaminarimon, puis parcourez Nakamise-dōri jusqu’au temple Sensō-ji.':
+        '欣赏雷门的大灯笼，沿仲见世商店街步行前往浅草寺。',
+      'Ouvrir la carte': '打开地图',
+      'Vue nocturne du carrefour piéton de Shibuya depuis un bâtiment voisin.':
+        '从附近建筑俯瞰夜晚的涩谷十字路口。',
+      'Shibuya Crossing et Hachikō': '涩谷十字路口与八公像',
+      'Observez le célèbre carrefour piéton, puis découvrez la place Hachikō et les rues animées de Shibuya.':
+        '观看著名的行人十字路口，再去八公广场和涩谷热闹的街道逛逛。',
+      'Photo : Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons':
+        '照片：Shibuya Crossing, Aerial — David Kernan / Wikimedia Commons',
+      'Image redimensionnée et recadrée.': '图片已缩放并裁切。',
+      'Tokyo Tower illuminée au milieu des immeubles de la ville, la nuit.':
+        '夜色中，东京塔在城市建筑之间亮起。',
+      'Admirez la ville depuis la tour et découvrez Minato à la tombée de la nuit. Vérifiez les horaires et les tarifs avant votre visite.':
+        '从塔上欣赏城市景色，傍晚漫步港区。参观前请确认开放时间和票价。',
+      'Photo : Tokyo Tower, Minato City — David Kernan / Wikimedia Commons':
+        '照片：Tokyo Tower, Minato City — David Kernan / Wikimedia Commons',
+      'REPÈRES DU QUOTIDIEN': '日常实用地点',
+      'Konbini, pharmacies et ATM en photos': '便利店、药店和 ATM 实景照片',
+      '7-Eleven, Lawson, FamilyMart, pharmacies et ATM Lawson Bank : repérez les enseignes utiles. Photos illustratives ; les horaires et services varient selon le magasin.':
+        '通过照片认识 7-Eleven、Lawson、FamilyMart、药店和 Lawson Bank ATM 等实用地点。照片仅供参考；营业时间和服务因门店而异。',
+      '@alt:Façade d’un magasin 7-Eleven à Katsushika, Tokyo.':
+        '东京葛饰区一家 7-Eleven 门店外观。',
+      '@alt:Façade d’un magasin Lawson à enseigne bleue à Osaka.':
+        '大阪一家蓝色招牌的 Lawson 门店外观。',
+      '@alt:Façade d’un magasin FamilyMart au Japon.':
+        '日本一家 FamilyMart 门店外观。',
+      '@alt:Entrée d’une pharmacie Matsumoto Kiyoshi à Himeji.':
+        '姬路一家松本清药妆店入口。',
+      '@alt:Distributeur Lawson Bank à l’intérieur d’un magasin Lawson à Tokyo.':
+        '东京一家 Lawson 店内的 Lawson Bank ATM。',
+      KONBINI: '便利店',
+      'Une supérette pratique pour les achats rapides et les services du quotidien.':
+        '适合快速购物和办理日常服务的便利店。',
+      'Lawson': 'Lawson',
+      'Une autre grande enseigne japonaise de konbini, reconnaissable à son logo bleu.':
+        '日本另一家大型便利店连锁品牌，以蓝色招牌为标志。',
+      'Repérez son enseigne verte et bleue dans les rues japonaises.':
+        '在日本街头留意它的蓝绿色招牌。',
+      'Exemple de Matsumoto Kiyoshi ; vérifiez les horaires et les services proposés sur place.':
+        '松本清门店示例；请在现场确认营业时间和提供的服务。',
+      'Un distributeur Lawson Bank photographié dans un magasin Lawson.':
+        '这是一台拍摄于 Lawson 店内的 Lawson Bank ATM。',
+      'Photo : 7-Eleven à Katsushika, Tokyo — LERK / Wikimedia Commons':
+        '照片：东京葛饰区的 7-Eleven — LERK / Wikimedia Commons',
+      'Photo : Lawson Imafuku-Tsurumi-Higashi, Osaka — Tokumeigakarinoaoshima / Wikimedia Commons':
+        '照片：大阪的 Lawson Imafuku-Tsurumi-Higashi — Tokumeigakarinoaoshima / Wikimedia Commons',
+      'Photo : FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons':
+        '照片：FamilyMart JA Izumo Otsu — MaedaAkihiko / Wikimedia Commons',
+      'Photo : Matsumoto Kiyoshi, Himeji — Corpse Reviver / Wikimedia Commons':
+        '照片：姬路的松本清 — Corpse Reviver / Wikimedia Commons',
+      'Photo : ATM Lawson Bank, Toshima — Momiji.Takinogawa / Wikimedia Commons':
+        '照片：丰岛区的 Lawson Bank ATM — Momiji.Takinogawa / Wikimedia Commons',
+      'Image recadrée et redimensionnée.': '图片已裁切并缩放。',
       Voyageur: '旅行者',
       'Vie quotidienne / Résident': '日常生活 / 居民',
       Services: '服务',

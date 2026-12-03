@@ -60,6 +60,7 @@ export function useYenly(locale) {
   const copy = useIntlayer('converter').copy
   const language = getLanguage(locale)
   const numberLocale = languageLocales[language]
+  const isAnalysisPreview = new URLSearchParams(window.location.search).has('_yenly_analysis')
   const requestedAmount = new URLSearchParams(window.location.search).get('amount')
   const [amount, setAmount] = useState(() => {
     if (requestedAmount !== null && Number.isFinite(Number(requestedAmount)) && Number(requestedAmount) >= 0) {
@@ -122,7 +123,7 @@ export function useYenly(locale) {
     document.documentElement.dataset.theme = effectiveTheme
     const themeColor = document.querySelector('meta[name="theme-color"]')
     const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
-    if (themeColor) themeColor.content = effectiveTheme === 'dark' ? '#171d19' : '#f8f8f5'
+    if (themeColor) themeColor.content = effectiveTheme === 'dark' ? '#0c1c2b' : '#fff8ef'
     if (appleStatus) appleStatus.content = effectiveTheme === 'dark' ? 'black-translucent' : 'default'
   }, [effectiveTheme, themePreference])
 
@@ -143,9 +144,20 @@ export function useYenly(locale) {
   const loadRates = useCallback(() => setRefreshRevision((revision) => revision + 1), [])
 
   useEffect(() => {
+    const requestedBase = fromCurrency
+    if (isAnalysisPreview) {
+      const cached = readRatesCache(requestedBase)
+      setRates(cached?.rates || null)
+      setRatesBase(cached ? requestedBase : null)
+      setRatesDate(cached?.date || null)
+      setRatesAreCached(Boolean(cached))
+      setRatesError(cached ? null : 'Exchange rates are not requested in analysis previews.')
+      setIsLoading(false)
+      return undefined
+    }
+
     const controller = new AbortController()
     const requestId = ++rateRequestId.current
-    const requestedBase = fromCurrency
     lastRateRequestAt.current = Date.now()
     const cached = readRatesCache(requestedBase)
     setRates(cached?.rates || null)
@@ -275,7 +287,7 @@ export function useYenly(locale) {
   }, [])
 
   useEffect(() => {
-    if (!yenAlertEnabled || !rates || !ratesDate) return
+    if (window.self !== window.top || !yenAlertEnabled || !rates || !ratesDate) return
     let snapshot
     try {
       snapshot = JSON.parse(localStorage.getItem(yenAlertSnapshotKey) || 'null')

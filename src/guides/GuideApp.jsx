@@ -83,7 +83,7 @@ export default function GuideApp() {
   }, [locale, pageCopy])
 
   useEffect(() => {
-    if (!isDirectory) return undefined
+    if (!isDirectory || new URLSearchParams(window.location.search).has('_yenly_analysis')) return undefined
 
     let cancelled = false
     import('../reviews.js').catch((error) => {

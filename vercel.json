@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/site-analysis.js": {
+      "maxDuration": 60
+    }
+  }
+}

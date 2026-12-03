@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx'
 import GuideGrid from './components/GuideGrid.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import SiteAnalysis from './components/SiteAnalysis.jsx'
 import { getLanguage } from './currencies.js'
 import { useYenly } from './hooks/useYenly.js'
 
@@ -14,6 +15,7 @@ export default function App() {
   const navigationCopy = useIntlayer('navigation').copy
   const language = getLanguage(locale)
   const state = useYenly(locale)
+  const showSiteAnalysis = import.meta.env.DEV && window.location.pathname === '/__internal/site-analysis'
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -23,6 +25,8 @@ export default function App() {
   }, [locale, navigationCopy.description, navigationCopy.pageTitle])
 
   useEffect(() => {
+    if (window.self !== window.top) return undefined
+
     if ('serviceWorker' in navigator && import.meta.env.DEV) {
       const cleanDevelopmentWorker = async () => {
         try {
@@ -108,6 +112,7 @@ export default function App() {
         <Hero />
         <ConverterCard state={state} locale={language} title={appContent.converterTitle} />
         <GuideGrid />
+        {showSiteAnalysis && <SiteAnalysis />}
         <Footer />
       </main>
     </div>

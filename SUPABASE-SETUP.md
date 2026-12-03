@@ -19,9 +19,37 @@ Ne mets jamais la clé `service_role` dans le site, dans `.env.local` partagé o
 
 Relance `npm run dev` après avoir créé `.env.local`.
 
-## 3. Configurer l’hébergement Vercel
+## 3. Configurer l’hébergement Vercel et l’analyse IA
 
 Dans **Project Settings → Environment Variables**, ajoute `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` pour les environnements Production et Preview, puis redéploie.
+
+Pour activer l’analyse IA, exécute à nouveau `supabase/schema.sql`, puis ajoute également les variables serveur suivantes dans Vercel (Production et Preview) :
+
+- `SUPABASE_URL` et `SUPABASE_ANON_KEY` : URL du projet et clé publique Supabase.
+- `SUPABASE_SERVICE_ROLE_KEY` : clé secrète réservée aux fonctions serveur ; ne jamais utiliser de préfixe `VITE_`.
+- `OPENAI_API_KEY` : clé OpenAI, conservée uniquement côté serveur.
+- `OPENAI_ANALYSIS_MODEL` : modèle économique des cinq spécialistes (par défaut `gpt-4.1-mini`).
+- `OPENAI_COORDINATOR_MODEL` : modèle de synthèse (par défaut `gpt-4.1`).
+- `SITE_ANALYSIS_ALLOWED_ORIGINS` : origines exactes autorisées, séparées par des virgules, par exemple `https://zokom.vercel.app`.
+
+L’endpoint Vercel `/api/site-analysis` exige une session Supabase valide et limite chaque compte à trois analyses par jour, avec un plafond global de dix analyses par jour. Chaque analyse réalise cinq appels spécialistes en parallèle puis un appel de synthèse. Après consentement, le navigateur découvre jusqu’à dix pages publiques depuis `public/sitemap.xml`, puis collecte leurs titres, descriptions, métadonnées SEO, liens, images et textes alternatifs. Il génère une capture JPEG basse résolution par page de bureau, plus les vues mobiles de l’accueil et du premier guide. L’agent UI/UX évalue séparément les captures ordinateur et mobile, puis compare la cohérence visuelle entre les pages ; les constats et actions du rapport indiquent leur périmètre. Les contrôles vérifient les liens internes et leurs fragments, testent jusqu’à 40 liens HTTP(S) publics uniques sans cookies, référent ni paramètres d’URL (les hôtes locaux ou privés ne sont pas contactés), vérifient les boutons et la validation native des formulaires sans les soumettre, contrôlent les pages découvertes, mesurent les débordements à 390, 768 et 1 280 px, et évaluent le temps d’affichage du contenu principal avec une cible de trois secondes. Les navigateurs masquent parfois le statut HTTP externe ; ces résultats sont alors explicitement marqués comme non vérifiés. Les captures et tests sont éphémères ; ils ne sont pas enregistrés. Les champs saisis, comptes et avis dynamiques sont exclus des captures. Le contexte technique est actualisé depuis le manifeste des dépendances et l’inventaire local des modules, composants et symboles exportés ; les spécialistes ne reçoivent que les informations pertinentes à leur rôle. Pour cette analyse générale, le contenu des fichiers source reste local. L’endpoint de production ne lit ni ne modifie les fichiers du projet.
+
+### Propositions de code locales (facultatif)
+
+Le panneau de propositions est disponible uniquement dans le serveur Vite local. Installe Ollama, télécharge un modèle de code compatible (par défaut `qwen2.5-coder:7b`), puis renseigne dans `.env.local` :
+
+```text
+LOCAL_CODE_ASSISTANT_ENABLED=true
+LOCAL_CODE_ASSISTANT_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434/v1
+OLLAMA_MODEL=qwen2.5-coder:7b
+```
+
+Le modèle et son URL loopback sont configurables ; aucune clé d’API Ollama n’est requise. L’assistant est désactivé par défaut, ne contacte que `localhost`, `127.0.0.1` ou `::1` et n’a aucun repli vers OpenAI. Le serveur Vite écoute lui aussi uniquement sur `127.0.0.1`. Après l’analyse générale, choisissez les recommandations des spécialistes Marketing, UI/UX, tourisme, SEO et développement à transmettre au générateur, puis sélectionnez jusqu’à trois fichiers source (72 Ko cumulés au maximum). Les fichiers `.env`, les données de contenu, les fichiers de test, les noms de fichiers sensibles et la configuration Supabase sont exclus. L’interface montre le diff et les explications, et permet de refuser explicitement la proposition ; rien n’est écrit sans approbation explicite. Avant l’écriture, les fichiers sont revérifiés pour détecter les modifications concurrentes. L’annulation refuse également d’écraser un fichier modifié depuis l’application. Après l’application et l’annulation, le serveur exécute `node --test`, le build Vite de production et vérifie par HTTP les pages générées depuis le sitemap sur une prévisualisation loopback ; la sortie et tout échec restent visibles dans le panneau.
+
+En local, les variables serveur de l’analyse générale peuvent également être placées dans `.env.local` pour utiliser le middleware Vite.
+
+Le backend est modulaire : chaque spécialiste a son propre fichier dans `server/site-analysis/agents/`, tandis que les prompts, le coordinateur, l’orchestrateur, la validation, l’authentification Supabase et les quotas sont séparés.
 
 Dans **Authentication → URL Configuration**, définis :
 
